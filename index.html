@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Happy Valentines Day 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #ff9ecf, #ffc1e3, #ffd6f6);
+    background-size: 300% 300%;
+    animation: gradientBG 10s ease infinite;
+    padding: 10px;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts - INFINITE */
+.heart-bg {
+    position: fixed;
+    top: -10%;
+    font-size: clamp(20px, 5vw, 35px);
+    animation: fall linear infinite;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Main container */
+.main-container {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    z-index: 10;
+    padding: 10px 0 20px;
+}
+
+/* Tabs - MOBILE FRIENDLY */
+.top-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 5px;
+    z-index: 2;
+}
+
+.bottom-tab {
+    display: flex;
+    justify-content: center;
+    margin: 8px 5px;
+    z-index: 2;
+}
+
+.tab {
+    padding: 12px 18px;
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: bold;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ff6fa5;
+    border: 2px solid white;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tab:active {
+    transform: scale(0.95);
+    background: #ff4d8c;
+}
+
+/* Message box - MOBILE FRIENDLY */
+.message-box {
+    width: 95%;
+    margin: 15px auto;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 25px;
+    padding: 20px 15px;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+    position: relative;
+    z-index: 2;
+    border: 3px solid white;
+    backdrop-filter: blur(5px);
+}
+
+.message-box h2, .message-box h3 {
+    font-size: clamp(20px, 6vw, 28px);
+    margin: 10px 0;
+    color: #d44e8c;
+    word-break: break-word;
+}
+
+.message-box img {
+    max-width: 95%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+    border: 3px solid white;
+    margin: 10px 0;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.message-box p, .message-box span {
+    font-size: clamp(16px, 4.5vw, 20px);
+    line-height: 1.5;
+    color: #a63b6e;
+    word-break: break-word;
+    text-align: center;
+    padding: 0 10px;
+}
+
+/* Button container for final tab */
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 10px;
+}
+
+button {
+    margin: 0;
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: none;
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Comic Sans MS', cursive, 'Segoe UI', sans-serif;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    min-width: 120px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    border: 3px solid #fff0f5;
+}
+
+#noBtn {
+    background: #ffe2e7;
+    color: #a13f5c;
+    border: 3px solid #ffb0c0;
+    position: relative;
+    touch-action: manipulation;
+}
+
+/* Try again button */
+.try-again-btn {
+    background: #ff6fa5;
+    color: white;
+    border: 3px solid white;
+    font-size: clamp(16px, 5vw, 20px);
+    padding: 12px 25px;
+    margin-top: 15px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+/* Heart explosion */
+.explode-heart {
+    position: fixed;
+    font-size: clamp(20px, 6vw, 35px);
+    animation: explode 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Footer */
+.footer-note {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    font-size: clamp(12px, 4vw, 16px);
+    margin: 10px 0;
+    z-index: 2;
+    position: relative;
+}
+
+/* Heartfelt message styling */
+.heartfelt-message {
+    font-size: clamp(18px, 5vw, 22px);
+    color: #b32e5a;
+    margin: 15px 0;
+    line-height: 1.4;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Heart rain will be added by JavaScript -->
+<div class="main-container">
+    <div class="top-tabs">
+        <div class="tab" onclick="showMessage('happy')">HAPPY</div>
+        <div class="tab" onclick="showMessage('valentines')">VALENTINES</div>
+        <div class="tab" onclick="showMessage('day')">DAY</div>
+    </div>
+
+    <div class="bottom-tab">
+        <div class="tab" onclick="showMessage('final')">💌</div>
+    </div>
+
+    <div id="message" class="message-box">
+        <h3>💖 Click a tab 💖</h3>
+        <!-- Messenger-style GIF -->
+        <img src="https://media.tenor.com/V0GiOqI_8GYAAAAi/love-heart.gif" alt="romantic" style="max-width:80%;">
+        <p style="font-size:18px; margin-top:15px;">Tap above for your surprise!</p>
+    </div>
+    
+    <div class="footer-note">💕 infinite hearts for you 💕</div>
+</div>
+
+<script>
+// ==================== INFINITE HEART RAIN ====================
+const bgHearts = ["💖","💕","💗","💘","💝"];
+let heartInterval;
+
+function startInfiniteHeartRain() {
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => createHeart(), i * 100);
+    }
+    heartInterval = setInterval(createHeart, 400);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart-bg";
+    heart.style.left = Math.random() * 100 + "%";
+    
+    const size = 15 + Math.random() * 30;
+    heart.style.fontSize = size + "px";
+    
+    const duration = 6 + Math.random() * 8;
+    heart.style.animationDuration = duration + "s";
+    
+    heart.style.animationDelay = Math.random() * 2 + "s";
+    
+    heart.innerText = bgHearts[Math.floor(Math.random() * bgHearts.length)];
+    
+    document.body.appendChild(heart);
+    
+    setTimeout(() => {
+        if (heart.parentNode) heart.remove();
+    }, duration * 1000 + 2000);
+}
+
+window.addEventListener('load', startInfiniteHeartRain);
+
+window.addEventListener('beforeunload', () => {
+    if (heartInterval) clearInterval(heartInterval);
+});
+
+// ==================== TAB MESSAGES ====================
+let noClickCount = 0;
+
+function showMessage(type) {
+    const box = document.getElementById("message");
+    noClickCount = 0; // Reset counter when switching tabs
+
+    if(type === "happy") {
+        box.innerHTML = `
+        <h3>💖 HAPPY 💖</h3>
+        <!-- Messenger-style GIFs - These work on mobile -->
+        <img src="https://media.tenor.com/GmUoE9pN2EYAAAAi/love-heart.gif" 
+             alt="romantic couple"
+             style="max-width:90%; border-radius:20px;">
+        <p style="font-size:18px; margin-top:15px;">HAPPY Valentines Day LOVEEE alam mo mahal na mahal kita at HAPPY ako na ikaw and naging GF ko sobrang HAPPY ko dahil hinde mo ko hinihiwalayan and lagi ka naka supporta sakin at lagi din ako supporta sayo Bebe kahit na malayo ka at hirap tayo mag ka intindihan HAPPY...💕</p>
+        `;
+    }
+
+    else if(type === "valentines") {
+        box.innerHTML = `
+        <h3>💕 VALENTINE'S 💕</h3>
+        <img src="https://media.tenor.com/FTnR7F4t1XcAAAAi/love-heart.gif" 
+             alt="romantic love"
+             style="max-width:90%; border-radius:20px;">
+        <p style="font-size:18px; margin-top:15px;">Hello My VALENTINE and taong laging nag papatibok ng aking puso kahit na lagi moko inaaway and grateful alo sayo dahil lagi ka nandyan para sakin and lagi mo ko minamahal kahit lagi akong paulit ulit at lagi mo din ako iniintindi sobrang grateful ko sayo HAPPY VALENTINE...💘</p>
+        `;
+    }
+
+    else if(type === "day") {
+        box.innerHTML = `
+        <h3>💘 DAY 💘</h3>
+        <img src="https://media.tenor.com/s0Yl3iE1O0IAAAAi/love-heart.gif" 
+             alt="romantic sunset"
+             style="max-width:90%; border-radius:20px;">
+        <p style="font-size:18px; margin-top:15px;">Hello Loveee HAPPY VALENTINES DAY maganda ang araw ngayon dahil araw ng mga puso at ng mga minamahal natin lagi kitang mahal sa ARAW ARAW na buhay kahit di tayo nag kita Walang ARAW na hinde ako masaya pag di kita kasama sa ARAW nato aking mahal sana maappreciate mo ang ginawa ko nato para sayo loveee HAPPY VALENTINE'S DAY LOVEEEE❤️</p>
+        `;
+    }
+
+    else if(type === "final") {
+        box.innerHTML = `
+        <h3>💖 WILL YOU BE MY VALENTINE? 💖</h3>
+        <img src="https://media.tenor.com/NpRmTkQr5QUAAAAi/love-heart.gif" 
+             alt="heart proposal"
+             style="max-width:90%; border-radius:20px; margin-bottom:15px;">
+        <div class="button-container">
+            <button id="yesBtn">YES 💖</button>
+            <button id="noBtn">NO 💔</button>
+        </div>
+        `;
+        setTimeout(setupButtons, 100);
+    }
+}
+
+// ==================== FINAL TAB BUTTONS ====================
+function setupButtons() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    
+    if (!noBtn || !yesBtn) return;
+
+    function moveButton() {
+        const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+        
+        const newX = Math.max(10, Math.min(maxX, Math.random() * maxX));
+        const newY = Math.max(10, Math.min(maxY, Math.random() * maxY));
+        
+        noBtn.style.position = "fixed";
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+        noBtn.style.zIndex = "9999";
+        noBtn.style.transform = "scale(1)";
+    }
+
+    // Touch events for mobile
+    noBtn.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        handleNoClick();
+    });
+    
+    noBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        handleNoClick();
+    });
+    
+    // Hover for desktop
+    noBtn.addEventListener("mouseover", function(e) {
+        if (noClickCount < 4) { // Move on first 4 hovers
+            moveButton();
+        }
+    });
+
+    function handleNoClick() {
+        noClickCount++;
+        
+        if (noClickCount < 5) {
+            // Move button for first 4 clicks
+            moveButton();
+            
+            // Show hint after 2nd click
+            if (noClickCount === 2) {
+                const hint = document.createElement("div");
+                hint.style.position = "fixed";
+                hint.style.bottom = "20px";
+                hint.style.left = "50%";
+                hint.style.transform = "translateX(-50%)";
+                hint.style.background = "rgba(255,255,255,0.95)";
+                hint.style.padding = "10px 20px";
+                hint.style.borderRadius = "50px";
+                hint.style.boxShadow = "0 5px 15px rgba(0,0,0,0.2)";
+                hint.style.zIndex = "10000";
+                hint.style.fontSize = "14px";
+                hint.style.color = "#ff4d6d";
+                hint.style.border = "2px solid #ffb0c0";
+                hint.style.fontWeight = "bold";
+                hint.innerText = "💕 keep trying... 💕";
+                document.body.appendChild(hint);
+                setTimeout(() => hint.remove(), 1500);
+            }
+        }
+        
+        // ON THE 5TH CLICK - show the crying message
+        if (noClickCount === 5) {
+            const box = document.getElementById("message");
+            box.innerHTML = `
+            <h3>💔 Whyyy? 💔</h3>
+            <img src="https://media.tenor.com/s0Yl3iE1O0IAAAAi/love-heart.gif" 
+                 alt="crying"
+                 style="max-width:80%; border-radius:20px;">
+            <div class="heartfelt-message">
+                Why you can't be mine?<br>
+                Do you not love me anymore? 🥺
+            </div>
+            <button class="try-again-btn" onclick="showMessage('final')">Try Again 💖</button>
+            `;
+            
+            // Reset counter
+            noClickCount = 0;
+        }
+    }
+
+    yesBtn.addEventListener("click", yesClicked);
+    yesBtn.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        yesClicked();
+    });
+}
+
+function yesClicked() {
+    const box = document.getElementById("message");
+    box.innerHTML = `
+        <h2>💖 YES! SANA MAG KASAMA NA TAYO AKING BEBE LOVESSS! 💖</h2>
+        <img src="https://media.tenor.com/GmUoE9pN2EYAAAAi/love-heart.gif" 
+             alt="love you forever"
+             style="max-width:80%; border-radius:20px;">
+        <p style="font-size:22px; margin-top:15px;">You're mine forever! 💞</p>
+    `;
+    heartExplosion();
+    
+    // Reset counter
+    noClickCount = 0;
+}
+
+function heartExplosion() {
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "explode-heart";
+            
+            const hearts = ["💖", "💕", "💗", "💘", "💝"];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            heart.style.left = window.innerWidth / 2 + "px";
+            heart.style.top = window.innerHeight / 2 + "px";
+            
+            const x = (Math.random() - 0.5) * 800;
+            const y = (Math.random() - 0.5) * 800;
+            heart.style.setProperty("--x", x + "px");
+            heart.style.setProperty("--y", y + "px");
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, 1200);
+        }, i * 30);
+    }
+}
+
+// Show happy tab by default
+window.addEventListener('load', function() {
+    showMessage('happy');
+});
+</script>
+
+</body>
+</html>
